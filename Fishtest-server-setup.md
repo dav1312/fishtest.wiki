@@ -2,7 +2,7 @@
 
 ## Server setup
 1. Use a clean install of Ubuntu 18.04 (bionic) or 20.04 (focal) on a virtual machine, cloud instance etc.
-2. Copy the script [setup-fishtest.sh](#setup-script):
+2. Copy the script [setup-fishtest.sh](#server-setup-1):
    1. Write your password in the variable `usr_pwd`
    2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
 3. Run the setup script with:
