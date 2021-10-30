@@ -61,7 +61,7 @@ python3 worker.py <username> <password> --protocol <http/https> --host <ip_addre
 
 ## Scripts
 
-### Setup script
+### Server setup
 
 For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
@@ -526,7 +526,9 @@ EOF
 ```
 </details>
 
-#### Let's Encrypt setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+### Let's Encrypt setup
+
+For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
 
 ```bash
@@ -546,8 +548,8 @@ EOF
 ```
 </details>
 
-### Server script to test a PR/branch
-<details><summary>click to view</summary>
+### Test a PR/branch
+<details><summary>Server script</summary>
 
 ```bash
 #!/bin/bash
@@ -603,8 +605,7 @@ EOF
 ```
 </details>
 
-### Worker script to test a PR/branch
-<details><summary>click to view</summary>
+<details><summary>Worker script</summary>
 
 ```bash
 #!/bin/bash
