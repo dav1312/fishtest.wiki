@@ -549,7 +549,7 @@ EOF
 </details>
 
 ### Test a PR/branch
-<details><summary>Server script</summary>
+<details><summary>Server</summary>
 
 ```bash
 #!/bin/bash
@@ -605,7 +605,7 @@ EOF
 ```
 </details>
 
-<details><summary>Worker script</summary>
+<details><summary>Worker</summary>
 
 ```bash
 #!/bin/bash
