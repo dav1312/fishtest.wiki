@@ -66,7 +66,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 210912
+# 220331
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -133,7 +133,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y ufw git bash-completion nginx mutt curl procps
+apt install -y ufw git bash-completion nginx exim4 mutt curl procps pigz
 
 # configure ufw
 ufw allow ssh
@@ -235,31 +235,33 @@ cat << 'EOF0' >> .profile
 
 # pyenv: keep at the end of the file
 if command -v pyenv &>/dev/null; then
-  eval "$(pyenv init --path)"
+    eval "$(pyenv init --path)"
 fi
 EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.8.12"
+python_ver="3.8.13"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
 
 # install mongodb community edition for Ubuntu 18.04 (bionic) or 20.04 (focal)
-wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
+wget -qO - https://www.mongodb.org/static/pgp/server-5.0.asc | sudo apt-key add -
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/5.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-5.0.list
 apt update
 apt install -y mongodb-org
 
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.75
+#      cacheSizeGB: 1.25
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.75/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
+# set the free cloud monitoring
+sed -i 's/^#sharding:/#sharding:\n\ncloud:\n  monitoring:\n    free:\n      state: on/' /etc/mongod.conf
 
 # setup logrotate for mongodb
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
