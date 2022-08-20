@@ -41,6 +41,10 @@ python3 worker.py <username> <password> --protocol <http/https> --host <ip_addre
   ```bash
   sudo systemctl stop fishtest@{6543..6544}.service
   ```
+* Restart the services
+  ```bash
+  sudo systemctl restart fishtest@{6543..6544}.service
+  ```
 
 ## Debug the server
 1. Using the Pyramid Debug Toolbar
